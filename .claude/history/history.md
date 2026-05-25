@@ -119,9 +119,19 @@ public/
 ## ContactForm (ContactForm.tsx)
 - Uses `@emailjs/browser` — `emailjs.sendForm()` with a `ref` on the `<form>`
 - Field names must match EmailJS template variables exactly: `name`, `email`, `message`
+- `noValidate` on `<form>` — browser-native validation suppressed; all validation is custom
+- Per-field inline validation: errors shown below each field only after the field is `touched` (blurred or submit attempted)
+  - Name: required, min 2 chars
+  - Email: required, regex format check
+  - Message: required, min 10 chars
+- State: `errors: Partial<Record<Fields, string>>`, `touched: Partial<Record<Fields, boolean>>`
+- `validate(field, value)` — single-field validator; `validateAll(form)` — runs all fields on submit
+- Invalid field border turns `border-red-500`; valid/untouched uses `border-primary/20 focus:border-primary`
+- Submit blocked if `validateAll` returns any errors; EmailJS only called when form is clean
 - Status states: `idle | sending | success | error` — button shows "Sending…" while in-flight
-- On success: form resets, green confirmation message shown
+- On success: form resets, `errors` and `touched` cleared, green confirmation shown
 - On error: red error message shown
+- Labels use `htmlFor`/`id` pairs (not nested inputs) — avoids JSX ambiguous-spacing lint warning
 - Env vars (stored in `.env.local`, set in Vercel dashboard for deployment):
   - `NEXT_PUBLIC_EMAILJS_SERVICE_ID`
   - `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`
@@ -160,3 +170,4 @@ public/
 - `overflow-hidden` intentionally removed from ProjectCard article and screenshot container to allow hover zoom to break out of bounds
 - Lawrence screenshots live in `src/app/assets/lawrence/` (not `src/assets/`) — imported with relative path `./assets/lawrence/` from `page.tsx`
 - `.env*` is gitignored; Vercel env vars are set via dashboard (Settings → Environment Variables)
+- Browser autofill background override in `globals.css` via `:-webkit-autofill` inset `box-shadow` trick — keeps input background at `--surface-container-lowest`, text at `--on-surface`; `transition: background-color 5000s` prevents the white flash on some browsers
