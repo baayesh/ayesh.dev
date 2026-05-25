@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Lexend } from "next/font/google";
 import { FiMenu, FiX } from "react-icons/fi";
 import Button from "./Button";
+import ResumeModal from "./ResumeModal";
 
 const lexend = Lexend({ subsets: ["latin"], weight: ["900"], display: "swap" });
 
@@ -18,6 +19,7 @@ const navLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("#home");
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll("section[id]")) as HTMLElement[];
@@ -54,7 +56,7 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="navbar-glass sticky top-0 z-50 border-none">
+    <header className="navbar-glass fixed left-0 right-0 top-0 w-full z-50 border-none">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 text-sm text-slate-300 sm:px-8">
         <a href="#home" className={`${lexend.className} text-lg tracking-[0.04em] text-primary sm:text-xl`}>
           ayesh.dev
@@ -69,7 +71,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          <Button href="#contact" variant="secondary" className={`${lexend.className}`}>
+          <Button variant="secondary" className={`${lexend.className}`} onClick={() => setResumeOpen(true)}>
             Resume
           </Button>
         </div>
@@ -99,12 +101,14 @@ export default function Navbar() {
                 {label}
               </a>
             ))}
-            <Button href="#contact" variant="secondary" className="w-full justify-center">
+            <Button variant="secondary" className="w-full justify-center" onClick={() => { setResumeOpen(true); setMenuOpen(false); }}>
               Resume
             </Button>
           </div>
         </div>
       )}
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </header>
   );
 }

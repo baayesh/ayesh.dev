@@ -6,9 +6,17 @@ import HeroSection from "@/components/HeroSection";
 import SectionHeading from "@/components/SectionHeading";
 import Tag from "@/components/Tag";
 import ProjectCard from "@/components/ProjectCard";
+import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import { useMouseGlow } from "@/hooks/useMouseGlow";
 import { FiCode, FiLayers, FiTool, FiCloud, FiDatabase, FiLink, FiMail, FiMapPin, FiPhone } from "react-icons/fi";
+import expBg from "@/assets/img-1.jpg";
+import episodesScreen1 from "@/assets/episodes/1.png";
+import episodesScreen2 from "@/assets/episodes/2.png";
+import episodesScreen3 from "@/assets/episodes/3.png";
+import lawrenceScreen1 from "./assets/lawrence/1.png";
+import lawrenceScreen2 from "./assets/lawrence/2.png";
+import lawrenceScreen3 from "./assets/lawrence/3.png";
 import { FaJava } from "react-icons/fa";
 import {
   SiHtml5, SiJavascript, SiTypescript, SiPython,
@@ -63,20 +71,25 @@ const skillSets = [
 
 const projects = [
   {
-    title: "Nexus Dashboard",
+    title: "Episodes",
     description:
-      "A real-time telemetry dashboard for microservices, handling over 1M events per second with sub-50ms latency.",
-    tags: ["React", "Go", "Redis"],
-    accent: "bg-slate-800/80 text-sky-200",
-    label: "Realtime UI",
+      "A structured learning platform for students to engage with daily academic content — lecture videos, course overviews, problem sets, lab sessions, and tutorials — all organised by subject and professor.",
+    tags: ["React Native", "TypeScript", "Mobile"],
+    accent: "bg-violet-950/80 text-violet-200",
+    label: "Mobile App",
+    screenshots: [episodesScreen1, episodesScreen2, episodesScreen3],
+    previewLabel: "App screens",
   },
   {
-    title: "Vault Protocol",
+    title: "St. Lawrence's Convent",
     description:
-      "Zero-knowledge proof authentication library designed for high-security fintech applications.",
-    tags: ["Rust", "WebAssembly", "Cryptography"],
-    accent: "bg-slate-800/80 text-cyan-200",
-    label: "Security Stack",
+      "A full institutional website for St. Lawrence's Convent, Colombo 6 — covering news, events, student life, administration, and community resources, built on a custom WordPress theme.",
+    tags: ["WordPress", "PHP", "MySQL"],
+    accent: "bg-red-950/80 text-red-200",
+    label: "Web Platform",
+    link: "https://stlawrences.lk/",
+    screenshots: [lawrenceScreen2,lawrenceScreen1, lawrenceScreen3],
+    previewLabel: "Site screens",
   },
 ];
 
@@ -88,7 +101,7 @@ export default function Home() {
       <Navbar />
       <div className="relative w-full" onMouseMove={handleMouseMove}>
         <div ref={glowRef} className="glow-effect absolute inset-0 pointer-events-none z-0" />
-        <main className="mx-auto flex max-w-[1500px] flex-col gap-24 px-6 pb-24 pt-28 lg:px-12 relative z-10">
+        <main className="mx-auto flex max-w-[1500px] flex-col gap-12 px-4 pb-16 pt-24 sm:gap-16 sm:px-6 sm:pb-24 sm:pt-28 lg:gap-24 lg:px-12 relative z-10">
           <HeroSection />
 
           <motion.section
@@ -97,32 +110,35 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="px-6 lg:px-12 py-12"
+            className="py-6 sm:py-10"
           >
             <div className="w-full">
-              <div className="grid gap-6 md:grid-cols-[1.9fr_1fr]">
-                <div className="glass-panel rounded-[2rem] border border-primary/10 p-8 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]">
+              <div className="grid gap-4 sm:gap-6 md:grid-cols-[1.9fr_1fr]">
+                <div className="glass-panel rounded-[2rem] border border-primary/30 p-5 sm:p-8 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]">
                   <SectionHeading title="ABOUT ME" subtitle="Senior software architect" />
-                  <p className="mt-6 max-w-2xl leading-8 text-on-surface-variant text-center" style={{ fontFamily: "var(--font-text)" }}>
-                    With over 8 years of experience, I approach software as a craft. <span className="text-primary font-semibold">My philosophy centers on clean code,</span>
+                  <p className="mt-6 max-w-2xl mx-auto leading-8 text-on-surface-variant text-center" style={{ fontFamily: "var(--font-text)" }}>
+                    With over 4 years of experience, I approach software as a craft. <span className="text-primary font-semibold">My philosophy centers on clean code,</span>
                     predictable state management, and system observability. I don&apos;t just write features; I architect systems
                     that grow.
                   </p>
-                  <p className="mt-4 max-w-2xl leading-8 text-on-surface-variant text-center" style={{ fontFamily: "var(--font-text)" }}>
+                  <p className="mt-4 max-w-2xl mx-auto leading-8 text-on-surface-variant text-center" style={{ fontFamily: "var(--font-text)" }}>
                     Based in the cloud but living in the terminal. I thrive on solving high-concurrency problems and optimizing
                     performance bottlenecks that others overlook.
                   </p>
                 </div>
 
-                <div className="grid gap-6">
-                  <div className="glass-panel rounded-[2rem] border border-primary/10 p-8 text-center shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]">
-                    <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <span className="text-4xl">⚙️</span>
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-1 md:gap-6">
+                  <div
+                    className="relative rounded-[1.5rem] sm:rounded-[2rem] border border-primary/30 overflow-hidden text-center shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)] flex flex-col items-center justify-center min-h-[160px] sm:min-h-[200px]"
+                    style={{ backgroundImage: `url(${expBg.src})`, backgroundSize: "cover", backgroundPosition: "center" }}
+                  >
+                    <div className="absolute inset-0 bg-black/55" />
+                    <div className="relative z-10 p-4 sm:p-8">
+                      <div className="text-5xl font-extrabold text-white" style={{ fontFamily: "Lexend, sans-serif" }}>4+</div>
+                      <p className="mt-2 text-sm uppercase tracking-[0.3em] text-slate-200" style={{ fontFamily: "Lexend, sans-serif" }}>Years of Experience</p>
                     </div>
-                    <div className="mt-6 text-5xl font-extrabold text-white"  style={{ fontFamily: "Lexend, sans-serif" }}>8+</div>
-                    <p className="mt-2 text-sm uppercase tracking-[0.3em] text-on-surface-variant"   style={{ fontFamily: "Lexend, sans-serif" }}>Years of Experience</p>
                   </div>
-                  <div className="glass-panel rounded-[2rem] border border-primary/10 p-8 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]">
+                  <div className="glass-panel rounded-[1.5rem] sm:rounded-[2rem] border border-primary/30 p-4 sm:p-8 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]">
                     <p className="text-sm uppercase tracking-[0.3em] text-on-surface-variant text-center" style={{ fontFamily: "Lexend, sans-serif" }}>Technical mindset</p>
                     <p className="mt-6 leading-8 text-on-surface-variant text-center" style={{ fontFamily: "var(--font-text)" }}>
                       Reliable architecture, modern deployment practices, and a disciplined delivery process that keeps product
@@ -140,15 +156,15 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="px-6 lg:px-12 py-12"
+            className="py-6 sm:py-10"
           >
             <div className="mx-auto max-w-[1500px] space-y-10">
-              <SectionHeading title="TECHNICAL ARSANAL" subtitle="Core capabilities" />
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              <SectionHeading title="TECHNICAL ARSENAL" subtitle="Core capabilities" />
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-2 lg:grid-cols-4 sm:gap-6">
                 {skillSets.map((group) => (
                   <div
                     key={group.title}
-                    className="glass-panel rounded-[2rem] border border-primary/10 p-6 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]"
+                    className="glass-panel rounded-[1.5rem] sm:rounded-[2rem] border border-primary/10 p-4 sm:p-6 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]"
                   >
                     <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.25em] text-on-surface-variant"   style={{ fontFamily: "Lexend, sans-serif" }}>
                       <span className="text-base text-primary/70">{group.icon}</span>
@@ -171,7 +187,7 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="px-6 lg:px-12 py-12"
+            className="py-6 sm:py-10"
           >
             <div className="mx-auto max-w-[1200px] space-y-10">
               <SectionHeading title="SELECTED WORKS" subtitle="Featured projects" />
@@ -192,11 +208,11 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="px-6 lg:px-12 py-12"
+            className="py-6 sm:py-10"
           >
             <div className="mx-auto max-w-[1200px]">
               <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-                <div className="glass-panel rounded-[2rem] border border-primary/10 p-8 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]">
+                <div className="glass-panel rounded-[2rem] border border-primary/10 p-5 sm:p-8 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]">
                   <SectionHeading title="Get in Touch" subtitle="Let&apos;s build something strong" />
                   <p className="mt-6 max-w-xl leading-8 text-on-surface-variant text-center"   style={{ fontFamily: "Lexend, sans-serif" }}>
                     Have a project that requires a high-performance architectural touch? Or just want to talk about Rust vs
@@ -218,40 +234,8 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="glass-panel rounded-[2rem] border border-primary/10 p-8 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]">
-                  <form className="space-y-6">
-                    <label className="block text-sm font-semibold text-on-surface"   style={{ fontFamily: "Lexend, sans-serif" }}>
-                      Name
-                      <input
-                        className="mt-3 w-full rounded-full border border-primary/20 bg-surface-container-lowest px-6 py-3 text-on-surface outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-                        type="text"
-                        placeholder="John Doe"
-                      />
-                    </label>
-                    <label className="block text-sm font-semibold text-on-surface"  style={{ fontFamily: "Lexend, sans-serif" }}>
-                      Email
-                      <input
-                        className="mt-3 w-full rounded-full border border-primary/20 bg-surface-container-lowest px-6 py-3 text-on-surface outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-                        type="email"
-                        placeholder="john@example.com"
-                      />
-                    </label>
-                    <label className="block text-sm font-semibold text-on-surface"  style={{ fontFamily: "Lexend, sans-serif" }}>
-                      Message
-                      <textarea
-                        className="mt-3 w-full rounded-[1.5rem] border border-primary/20 bg-surface-container-lowest px-6 py-4 text-on-surface outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-                        placeholder="Your message here..."
-                        rows={4}
-                      />
-                    </label>
-                    <button
-                      type="button"
-                      className="w-full rounded-full bg-primary py-4 text-sm font-semibold text-on-primary transition hover:bg-primary/90"
-                      style={{ fontFamily: "Lexend, sans-serif" }}
-                    >
-                      Send Transmission
-                    </button>
-                  </form>
+                <div className="glass-panel rounded-[2rem] border border-primary/10 p-5 sm:p-8 shadow-[0_32px_80px_-40px_rgba(15,23,42,0.7)]">
+                  <ContactForm />
                 </div>
               </div>
             </div>

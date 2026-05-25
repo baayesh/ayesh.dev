@@ -64,13 +64,25 @@ body {
   filter: blur(90px);
   transform: translateZ(0);
 }
+.glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px -20px rgba(0, 0, 0, 0.5);
+}
+
 .navbar-glass {
-  background: rgba(22, 14, 33, 0.75);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 18px 70px -40px rgba(15, 23, 42, 0.55);
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 50;
+  background: rgba(22, 14, 33, 0.98);
+  backdrop-filter: blur(48px) saturate(160%);
+  -webkit-backdrop-filter: blur(100px) saturate(200%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255,255,255,0.05);
   overflow: hidden;
 }
 
@@ -129,4 +141,15 @@ textarea {
 input,
 textarea {
   caret-color: var(--primary);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px var(--surface-container-lowest) inset;
+  -webkit-text-fill-color: var(--on-surface);
+  transition: background-color 5000s ease-in-out 0s;
 }
